@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Countdown to 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#05050f;--fg:#f4f1ff;--mute:#9a96c4;--a:#ff4fd8;--b:#5ee7ff;--c:#ffd86b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.glow{position:fixed;inset:-20%;background:radial-gradient(circle at 30% 20%,#5b1fff55,transparent 45%),radial-gradient(circle at 75% 80%,#ff4fd844,transparent 45%),radial-gradient(circle at 60% 30%,#00d0ff33,transparent 40%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(4%,3%) rotate(6deg) scale(1.1)}}
+main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:16px;text-align:center}
+.kicker{letter-spacing:.5em;font-size:clamp(.7rem,2vw,1rem);color:var(--mute);text-transform:uppercase;animation:fade 1.5s both}
+.year{font-size:clamp(5rem,26vw,17rem);font-weight:900;line-height:.9;letter-spacing:-.04em;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 0 30px #ff4fd855)}
+.year span{display:inline-block;padding:0 .02em;background:linear-gradient(100deg,var(--b),var(--a),var(--c),var(--b));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1s cubic-bezier(.2,1.4,.4,1) both,shine 6s linear infinite}
+.year span:nth-child(2){animation-delay:.12s}.year span:nth-child(3){animation-delay:.24s}.year span:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{transform:translateY(60px) rotate(8deg) scale(.5);opacity:0}}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.units{display:flex;gap:clamp(8px,2.5vw,26px);flex-wrap:wrap;justify-content:center}
+.u{min-width:clamp(68px,17vw,140px);padding:clamp(10px,2vh,20px) 8px;border-radius:18px;background:linear-gradient(160deg,#ffffff18,#ffffff06);border:1px solid #ffffff26;backdrop-filter:blur(8px);box-shadow:0 10px 40px #0008,inset 0 1px #fff3}
+.n{display:block;font-size:clamp(2rem,9vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.n.tick{animation:tick .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tick{0%{transform:translateY(-40%) scale(.7);opacity:0;filter:blur(4px)}100%{transform:none;opacity:1}}
+.l{display:block;margin-top:6px;font-size:clamp(.6rem,1.8vw,.85rem);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.msg{min-height:1.5em;color:var(--c);letter-spacing:.2em;font-size:clamp(.75rem,2vw,1rem)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;transition:opacity .5s,transform .5s}
+button{font:inherit;cursor:pointer;color:var(--fg);padding:12px 20px;border-radius:999px;border:1px solid #ffffff40;background:#ffffff12;backdrop-filter:blur(8px);letter-spacing:.08em;transition:transform .2s,background .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px) scale(1.04);background:#ffffff26;box-shadow:0 0 24px #ff4fd877}
+button.primary{background:linear-gradient(90deg,var(--a),#7a4dff);border-color:transparent;font-weight:700}
+button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+main{transition:opacity .5s}
+body.final main{opacity:0;pointer-events:none}
+.hide-ui .controls{opacity:0;transform:translateY(20px);pointer-events:none}
+.hide-ui{cursor:none}
+#big{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle,#0000,#05050fcc 75%)}
+#big.on{display:flex}
+#big b{font-size:clamp(9rem,55vw,38rem);font-weight:900;line-height:1;background:linear-gradient(180deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px var(--a));animation:pop 1s ease-out both}
+#big b.fin small{display:block;font-size:1em;letter-spacing:.2em;margin-bottom:.1em}
+#big b.fin em{display:block;font-style:normal;font-size:clamp(6rem,min(36vw,48vh),30rem);letter-spacing:-.04em;line-height:.9}
+#big b.fin{font-size:clamp(1.4rem,6vw,4.5rem);text-align:center;letter-spacing:-.02em;animation:fin 1.4s cubic-bezier(.2,1.5,.4,1) both;background:linear-gradient(100deg,var(--b),var(--c),var(--a));-webkit-background-clip:text;background-clip:text}
+@keyframes pop{0%{transform:scale(2.4) rotate(-8deg);opacity:0}25%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(.8);opacity:.15}}
+@keyframes fin{from{transform:scale(.2) rotate(-10deg);opacity:0}}
+.ring{position:fixed;left:50%;top:50%;width:20px;height:20px;border:3px solid var(--b);border-radius:50%;z-index:4;pointer-events:none;animation:ring 1s ease-out forwards}
+@keyframes ring{to{transform:translate(-50%,-50%) scale(60);opacity:0}}
+@media (prefers-reduced-motion:reduce){.year,.glow{animation:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<canvas id="fx"></canvas>
+<main>
+  <div class="kicker">Counting down to</div>
+  <h1 class="year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></h1>
+  <div class="units" role="timer" aria-live="off">
+    <div class="u"><span class="n" id="d">00</span><span class="l">Days</span></div>
+    <div class="u"><span class="n" id="h">00</span><span class="l">Hours</span></div>
+    <div class="u"><span class="n" id="m">00</span><span class="l">Minutes</span></div>
+    <div class="u"><span class="n" id="s">00</span><span class="l">Seconds</span></div>
+  </div>
+  <div class="msg" id="msg">New Year begins at midnight, your local time</div>
+  <div class="controls">
+    <button class="primary" id="prev">▶ Preview 10s countdown</button>
+    <button id="snd">🔇 Sound off</button>
+    <button id="fs">⛶ Fullscreen</button>
+  </div>
+</main>
+<div id="big" aria-hidden="true"><b id="bn"></b></div>
+
+<script>
+(function(){
+const TARGET=new Date(2027,0,1,0,0,0).getTime();
+const $=id=>document.getElementById(id);
+const cv=$('fx'),cx=cv.getContext('2d');
+let W,H,dpr;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#05050f';cx.fillRect(0,0,W,H)}
+addEventListener('resize',size);size();
+
+// stars
+const stars=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.3,t:Math.random()*6}));
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;wake()});
+
+// fireworks
+const parts=[],rockets=[];
+const hues=[320,190,45,270,150,10];
+function burst(x,y,n,hue){
+  const h=hue??hues[Math.random()*hues.length|0];
+  for(let i=0;i<n;i++){
+    const a=Math.random()*6.283,s=Math.random()*5+1.5;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,dec:Math.random()*.012+.008,h:h+Math.random()*40-20,r:Math.random()*2+1});
+  }
+}
+function launch(){
+  rockets.push({x:Math.random()*W*.8+W*.1,y:H,vy:-(Math.random()*5+10)*(H/800+.4),ty:Math.random()*H*.45+H*.08,h:hues[Math.random()*hues.length|0]});
+}
+let intensity=.012;
+function frame(t){
+  cx.globalCompositeOperation='source-over';
+  cx.fillStyle='rgba(5,5,15,.22)';cx.fillRect(0,0,W,H);
+  for(const s of stars){
+    const a=.35+.65*Math.abs(Math.sin(t/900+s.t));
+    cx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')';
+    cx.beginPath();cx.arc(s.x*W-mx*s.r*30,s.y*H-my*s.r*30,s.r,0,6.283);cx.fill();
+  }
+  cx.globalCompositeOperation='lighter';
+  if(Math.random()<intensity)launch();
+  for(let i=rockets.length-1;i>=0;i--){
+    const r=rockets[i];r.y+=r.vy;r.vy*=.985;
+    cx.fillStyle='hsl('+r.h+',100%,75%)';cx.fillRect(r.x,r.y,3,10);
+    if(r.y<=r.ty||r.vy>-1.5){burst(r.x,r.y,70+(Math.random()*40|0),r.h);rockets.splice(i,1)}
+  }
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.vy=p.vy*.98+.07;p.life-=p.dec;
+    if(p.life<=0){parts.splice(i,1);continue}
+    cx.fillStyle='hsla('+p.h+',100%,62%,'+p.life.toFixed(2)+')';
+    cx.beginPath();cx.arc(p.x,p.y,p.r*p.life+.3,0,6.283);cx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;burst(e.clientX,e.clientY,80)});
+
+// sound
+let ac=null,sound=false;
+function beep(f,d,type){
+  if(!sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+  }catch(e){}
+}
+$('snd').onclick=()=>{
+  sound=!sound;$('snd').textContent=sound?'🔊 Sound on':'🔇 Sound off';
+  if(sound){beep(660,.15)}
+};
+
+// countdown logic
+let previewEnd=0,celebrating=0,lastSec=-1,finalShown=false;
+const pad=n=>String(n).padStart(2,'0');
+const els={d:$('d'),h:$('h'),m:$('m'),s:$('s')};
+const prevTxt={};
+function setUnit(k,v){if(prevTxt[k]!==v){prevTxt[k]=v;const e=els[k];e.textContent=v;e.classList.remove('tick');void e.offsetWidth;e.classList.add('tick')}}
+function ring(){const r=document.createElement('div');r.className='ring';document.body.appendChild(r);setTimeout(()=>r.remove(),1000)}
+function showBig(txt,fin){
+  const b=$('bn');b.className=fin?'fin':'';if(fin)b.innerHTML='<small>HAPPY NEW YEAR</small><em>2027</em>';else b.textContent=txt;
+  const o=b.cloneNode(true);b.replaceWith(o);o.id='bn';
+  $('big').classList.add('on');document.body.classList.add('final');
+}
+function hideBig(){$('big').classList.remove('on');document.body.classList.remove('final')}
+function celebrate(){
+  celebrating=performance.now();
+  showBig('HAPPY NEW YEAR 2027!',true);
+  $('msg').textContent='✨ WELCOME TO 2027 ✨';
+  intensity=.25;
+  setTimeout(()=>{if(!previewEnd)hideBig()},9000);
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.5,'triangle'),i*140));
+  for(let i=0;i<8;i++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6,110),i*220);
+}
+function tick(){
+  const now=Date.now();
+  const preview=previewEnd>0;
+  let rem=preview?previewEnd-now:TARGET-now;
+  if(rem<0)rem=0;
+  const secs=Math.floor(rem/1000);
+  setUnit('d',pad(Math.floor(secs/86400)));
+  setUnit('h',pad(Math.floor(secs%86400/3600)));
+  setUnit('m',pad(Math.floor(secs%3600/60)));
+  setUnit('s',pad(secs%60));
+  const ceil=Math.ceil(rem/1000);
+  if(rem>0&&ceil<=10){
+    if(ceil!==lastSec){
+      lastSec=ceil;
+      showBig(String(ceil));ring();
+      burst(W/2,H/2,60+(10-ceil)*14,hues[ceil%hues.length]);
+      beep(300+(10-ceil)*60,.25,'square');
+      intensity=.03+(10-ceil)*.02;
+      $('msg').textContent=preview?'PREVIEW MODE · '+ceil+'…':ceil+'…';
+    }
+  }else if(rem<=0&&(preview||now>=TARGET)){
+    if(!celebrating){celebrate()}
+    if(preview&&performance.now()-celebrating>7000){ // end preview
+      previewEnd=0;celebrating=0;lastSec=-1;hideBig();intensity=.012;
+      $('msg').textContent='New Year begins at midnight, your local time';
+      $('prev').disabled=false;
+    }
+  }
+  setTimeout(tick,100);
+}
+$('prev').onclick=()=>{
+  if(previewEnd||now_after())return;
+  previewEnd=Date.now()+10000;lastSec=-1;celebrating=0;
+  $('prev').disabled=true;
+  if(sound&&ac&&ac.state==='suspended')ac.resume();
+};
+function now_after(){return Date.now()>=TARGET}
+
+// fullscreen (API with immersive fallback)
+const root=document.documentElement;
+function isFS(){return !!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains('imm')}
+async function toggleFS(){
+  if(isFS()){
+    document.body.classList.remove('imm');
+    try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}
+  }else{
+    try{
+      if(root.requestFullscreen)await root.requestFullscreen();
+      else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();
+      else throw 0;
+    }catch(e){document.body.classList.add('imm')}
+  }
+  sync();
+}
+let idle;
+function wake(){
+  document.body.classList.remove('hide-ui');clearTimeout(idle);
+  if(isFS())idle=setTimeout(()=>document.body.classList.add('hide-ui'),2500);
+}
+function sync(){$('fs').textContent=isFS()?'✕ Exit fullscreen':'⛶ Fullscreen';wake()}
+$('fs').onclick=toggleFS;
+document.addEventListener('fullscreenchange',sync);
+document.addEventListener('webkitfullscreenchange',sync);
+addEventListener('keydown',e=>{
+  if(e.key==='f'||e.key==='F')toggleFS();
+  else if(e.key==='Escape'&&document.body.classList.contains('imm')){document.body.classList.remove('imm');sync()}
+  else if(e.key==='Escape'&&previewEnd){previewEnd=0;celebrating=0;lastSec=-1;hideBig();intensity=.012;$('msg').textContent='New Year begins at midnight, your local time';$('prev').disabled=false}
+  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('prev').click()}
+});
+
+tick();
+setInterval(()=>{if(!previewEnd&&!celebrating)burst(Math.random()*W,Math.random()*H*.5,40)},9000);
+})();
+</script>
+</body>
+</html>
