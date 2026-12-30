@@ -21,14 +21,15 @@ main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}}
 .units{display:flex;gap:clamp(8px,2.5vw,26px);flex-wrap:wrap;justify-content:center}
-.u{min-width:clamp(68px,17vw,140px);padding:clamp(10px,2vh,20px) 8px;border-radius:18px;background:linear-gradient(160deg,#ffffff18,#ffffff06);border:1px solid #ffffff26;backdrop-filter:blur(8px);box-shadow:0 10px 40px #0008,inset 0 1px #fff3}
-.n{display:block;font-size:clamp(2rem,9vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.u{min-width:clamp(74px,20vw,200px);padding:clamp(10px,2vh,20px) 8px;border-radius:18px;background:linear-gradient(160deg,#ffffff18,#ffffff06);border:1px solid #ffffff26;backdrop-filter:blur(8px);box-shadow:0 10px 40px #0008,inset 0 1px #fff3}
+.n{display:block;font-size:clamp(2.4rem,12vw,7.5rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 .n.tick{animation:tick .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes tick{0%{transform:translateY(-40%) scale(.7);opacity:0;filter:blur(4px)}100%{transform:none;opacity:1}}
 .l{display:block;margin-top:6px;font-size:clamp(.6rem,1.8vw,.85rem);letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
 .msg{min-height:1.5em;color:var(--c);letter-spacing:.2em;font-size:clamp(.75rem,2vw,1rem)}
 .controls{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));transition:opacity .5s,transform .5s}
 body.final .controls,body.final .panel{opacity:0;pointer-events:none}
+body.final.stay .controls,body.final.stay .panel{opacity:1;pointer-events:auto}
 body.ui-off .controls button:not(#hide),body.ui-off .panel{display:none}
 body.ui-off #hide{opacity:.4}
 .panel{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:7;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:14px 18px;border-radius:20px;background:#000a;border:1px solid #ffffff33;backdrop-filter:blur(12px);width:min(92vw,460px);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
@@ -63,7 +64,6 @@ body.final main{opacity:0;pointer-events:none}
 <div class="glow"></div>
 <canvas id="fx"></canvas>
 <main>
-  <h1 class="year" aria-label="2027"><span>2</span><span>0</span><span>2</span><span>7</span></h1>
   <div class="units" role="timer" aria-live="off">
     <div class="u"><span class="n" id="d">00</span><span class="l">Days</span></div>
     <div class="u"><span class="n" id="h">00</span><span class="l">Hours</span></div>
@@ -178,7 +178,7 @@ function celebrate(){
   showBig('HAPPY NEW YEAR 2027!',true);
   $('msg').textContent='✨ WELCOME TO 2027 ✨';
   intensity=.25;
-  setTimeout(()=>{if(!previewEnd)hideBig()},9000);
+  if(!previewEnd){document.body.classList.add('stay');setTimeout(()=>{intensity=.08},20000)}
   [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.5,'triangle'),i*140));
   for(let i=0;i<8;i++)setTimeout(()=>burst(Math.random()*W,Math.random()*H*.6,110),i*220);
 }
